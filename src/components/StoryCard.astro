@@ -1,0 +1,72 @@
+---
+import { formatDate } from "../lib/format";
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  date: Date;
+  tags: string[];
+}
+
+const { href, title, summary, date, tags } = Astro.props;
+---
+
+<article class="story-card card">
+  <div class="story-inner">
+    <p class="meta">{formatDate(date)}</p>
+    <h3><a href={href}>{title}</a></h3>
+    <p class="summary">{summary}</p>
+    <div class="tags">
+      {tags.slice(0, 3).map((tag) => (
+        <span>{tag}</span>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .story-inner {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    min-height: 100%;
+  }
+
+  .meta {
+    color: var(--text-soft);
+    margin-bottom: 0;
+    font-size: 0.92rem;
+  }
+
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    line-height: 1.08;
+    margin-bottom: 0;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  .summary {
+    color: var(--text-soft);
+    margin-bottom: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .tags span {
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(111, 69, 22, 0.07);
+    color: var(--accent-strong);
+    font-size: 0.82rem;
+  }
+</style>

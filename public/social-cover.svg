@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Dau Ky Dieu Da Toi</title>
+  <desc id="desc">Vietnamese miracle stories website</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8f2e9" />
+      <stop offset="55%" stop-color="#eedfca" />
+      <stop offset="100%" stop-color="#cfaf80" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" rx="36" />
+  <circle cx="1005" cy="114" r="155" fill="rgba(255,255,255,0.24)" />
+  <circle cx="165" cy="548" r="180" fill="rgba(111,69,22,0.08)" />
+  <g fill="#1f1815">
+    <text x="88" y="228" font-family="Georgia, serif" font-size="84">Dau Ky Dieu Da Toi</text>
+    <text x="88" y="302" font-family="Helvetica, Arial, sans-serif" font-size="32">
+      Blog va video tieng Viet ve loi chung, phep la, su chua lanh va niem hy vong.
+    </text>
+    <text x="88" y="442" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="4">
+      MIRACLE STORIES • VIETNAMESE EDITORIAL SITE
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+---
+import { siteConfig } from "../data/site";
+import { withBase } from "../data/site";
+---
+
+<footer class="footer shell">
+  <div>
+    <p class="footer-title">{siteConfig.title}</p>
+    <p class="muted">{siteConfig.mission}</p>
+  </div>
+
+  <div class="footer-links">
+    <a href={withBase("/bai-viet")}>Bai viet</a>
+    <a href={withBase("/video")}>Video</a>
+    <a href={withBase("/gioi-thieu")}>Gioi thieu</a>
+    <a href={siteConfig.contactFormUrl} target="_blank" rel="noreferrer">Gui cau chuyen</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0 4rem;
+  }
+
+  .footer-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-links {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .footer-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-strong);
+  }
+
+  @media (max-width: 780px) {
+    .footer {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

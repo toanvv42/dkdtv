@@ -1,0 +1,162 @@
+---
+import Hero from "../components/Hero.astro";
+import StoryCard from "../components/StoryCard.astro";
+import VideoCard from "../components/VideoCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../data/site";
+import { entrySlug, getFeaturedContent, getPublishedPosts, getPublishedVideos } from "../lib/content";
+
+const [{ featuredPosts, featuredVideos }, posts, videos] = await Promise.all([
+  getFeaturedContent(),
+  getPublishedPosts(),
+  getPublishedVideos()
+]);
+---
+
+<BaseLayout>
+  <Hero
+    title="Luu giu nhung cau chuyen cua an dien va bien doi."
+    intro="Mot khong gian Viet ngu de doc, xem, va suy ngam ve nhung loi chung that, nhung phep la nhe nhang, va niem hy vong duoc ke lai bang ngoi but bien tap tinh te."
+    primaryHref={withBase("/bai-viet")}
+    primaryLabel="Doc bai viet"
+    secondaryHref={withBase("/video")}
+    secondaryLabel="Xem video"
+  />
+
+  <section class="section shell">
+    <div class="section-head">
+      <span class="eyebrow">Noi bat</span>
+      <h2>Cau chuyen chon loc de doc cham va nho lau.</h2>
+      <p>
+        Moi bai viet duoc trinh bay nhu mot tac pham bien tap ngan gon, tap trung vao su that, su
+        cam thong, va trai nghiem bien doi.
+      </p>
+    </div>
+
+    <div class="grid story-grid">
+      {featuredPosts.map((post) => (
+        <StoryCard
+          href={withBase(`/bai-viet/${entrySlug(post.id)}`)}
+          title={post.data.title}
+          summary={post.data.summary}
+          date={post.data.publishedAt}
+          tags={post.data.tags}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section shell">
+    <div class="section-head">
+      <span class="eyebrow">Video testimony</span>
+      <h2>Nhung loi chung bang hinh anh va giong noi.</h2>
+      <p>
+        Video duoc luu tru tren YouTube de giu chi phi van hanh bang khong, nhung trai nghiem xem
+        van duoc trinh bay trang nha va nhat quan tren website.
+      </p>
+    </div>
+
+    <div class="grid video-grid">
+      {featuredVideos.map((video) => (
+        <VideoCard
+          href={withBase(`/video/${entrySlug(video.id)}`)}
+          title={video.data.title}
+          summary={video.data.summary}
+          thumbnail={video.data.thumbnail}
+          date={video.data.publishedAt}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section shell">
+    <div class="spotlight card">
+      <div class="spotlight-copy">
+        <span class="eyebrow">Editorial approach</span>
+        <h2>Mot trang noi dung co the dep ma van don gian de van hanh.</h2>
+        <p>
+          Toan bo noi dung duoc luu trong GitHub duoi dang Markdown. Dieu nay giu cho he thong gon,
+          free, de backup, va de cong tac vien cap nhat qua pull request ma khong can co database.
+        </p>
+        <a class="button button-primary" href={withBase("/gioi-thieu")}>Xem dinh huong</a>
+      </div>
+
+      <div class="spotlight-stats">
+        <div>
+          <strong>{posts.length}</strong>
+          <span>Bai viet</span>
+        </div>
+        <div>
+          <strong>{videos.length}</strong>
+          <span>Video</span>
+        </div>
+        <div>
+          <strong>0$</strong>
+          <span>Chi phi hosting muc tieu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .story-grid,
+  .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spotlight {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 1.5rem;
+    padding: 1.8rem;
+  }
+
+  .spotlight-copy {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .spotlight-copy h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.02;
+    margin-bottom: 0;
+  }
+
+  .spotlight-copy p {
+    color: var(--text-soft);
+    margin-bottom: 0;
+  }
+
+  .spotlight-stats {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .spotlight-stats div {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    background: rgba(111, 69, 22, 0.06);
+  }
+
+  .spotlight-stats strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+  }
+
+  .spotlight-stats span {
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 920px) {
+    .story-grid,
+    .video-grid,
+    .spotlight {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

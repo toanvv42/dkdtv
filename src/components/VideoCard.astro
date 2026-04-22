@@ -1,0 +1,85 @@
+---
+import { formatDate } from "../lib/format";
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  thumbnail: string;
+  date: Date;
+}
+
+const { href, title, summary, thumbnail, date } = Astro.props;
+---
+
+<article class="video-card card">
+  <a class="video-media" href={href}>
+    <img src={thumbnail} alt={title} loading="lazy" />
+    <span class="play-badge">Watch</span>
+  </a>
+
+  <div class="video-body">
+    <p class="meta">{formatDate(date)}</p>
+    <h3><a href={href}>{title}</a></h3>
+    <p>{summary}</p>
+  </div>
+</article>
+
+<style>
+  .video-card {
+    overflow: hidden;
+  }
+
+  .video-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .video-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+  }
+
+  .video-card:hover img {
+    transform: scale(1.03);
+  }
+
+  .play-badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(32, 27, 24, 0.82);
+    color: #fffaf2;
+    font-size: 0.9rem;
+  }
+
+  .video-body {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.4rem;
+  }
+
+  .meta,
+  p {
+    color: var(--text-soft);
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin-bottom: 0;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+</style>

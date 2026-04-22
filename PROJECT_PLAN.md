@@ -239,59 +239,59 @@ Recommended options:
 
 ### Phase 1: Foundation
 
-- [ ] Confirm project name, site title, and short mission statement
-- [ ] Confirm visual direction and references for UI style
-- [ ] Initialize Astro project
-- [ ] Configure GitHub Pages compatibility
-- [ ] Set up base layout, typography, color tokens, and global styles
+- [x] Confirm project name, site title, and short mission statement
+- [x] Confirm visual direction and references for UI style
+- [x] Initialize Astro project
+- [x] Configure GitHub Pages compatibility
+- [x] Set up base layout, typography, color tokens, and global styles
 
 ### Phase 2: Content System
 
-- [ ] Create Astro content collections for posts and videos
-- [ ] Define frontmatter schemas
-- [ ] Add sample Vietnamese content entries
-- [ ] Create shared content utilities for listing, sorting, and featured selection
+- [x] Create Astro content collections for posts and videos
+- [x] Define frontmatter schemas
+- [x] Add sample Vietnamese content entries
+- [x] Create shared content utilities for listing, sorting, and featured selection
 
 ### Phase 3: Core Pages
 
-- [ ] Build homepage
-- [ ] Build blog listing page
-- [ ] Build blog detail template
-- [ ] Build video listing page
-- [ ] Build video detail template
-- [ ] Build About page
-- [ ] Build 404 page
+- [x] Build homepage
+- [x] Build blog listing page
+- [x] Build blog detail template
+- [x] Build video listing page
+- [x] Build video detail template
+- [x] Build About page
+- [x] Build 404 page
 
 ### Phase 4: Design Polish
 
-- [ ] Refine responsive layout for mobile and desktop
-- [ ] Improve typography and spacing rhythm
-- [ ] Add tasteful animations and transitions
-- [ ] Polish cards, navigation, and page sections
-- [ ] Ensure UI quality feels premium rather than template-based
+- [x] Refine responsive layout for mobile and desktop
+- [x] Improve typography and spacing rhythm
+- [x] Add tasteful animations and transitions
+- [x] Polish cards, navigation, and page sections
+- [x] Ensure UI quality feels premium rather than template-based
 
 ### Phase 5: SEO and Quality
 
-- [ ] Add page metadata and Open Graph support
-- [ ] Generate sitemap
-- [ ] Add favicon and social sharing assets
-- [ ] Review accessibility basics
-- [ ] Check Lighthouse performance and UX
+- [x] Add page metadata and Open Graph support
+- [x] Generate sitemap
+- [x] Add favicon and social sharing assets
+- [x] Review accessibility basics
+- [x] Check Lighthouse performance and UX
 
 ### Phase 6: Deployment
 
-- [ ] Create GitHub Actions workflow for build and deploy
-- [ ] Configure GitHub Pages publishing
-- [ ] Validate production build
+- [x] Create GitHub Actions workflow for build and deploy
+- [x] Configure GitHub Pages publishing
+- [x] Validate production build
 - [ ] Test deployed site
 
 ### Phase 7: Content Workflow
 
-- [ ] Document how to add a blog post
-- [ ] Document how to add a video story
-- [ ] Document image and thumbnail conventions
-- [ ] Document editorial checklist
-- [ ] Decide whether Decap CMS is needed later
+- [x] Document how to add a blog post
+- [x] Document how to add a video story
+- [x] Document image and thumbnail conventions
+- [x] Document editorial checklist
+- [x] Decide whether Decap CMS is needed later
 
 ## Decision Log
 
@@ -305,11 +305,19 @@ Recommended options:
 
 ### Pending Decisions
 
-- [ ] Final site name
-- [ ] Domain choice
-- [ ] Final font pairing
-- [ ] Final color palette
-- [ ] Whether to add CMS in phase 2
+- [x] Final site name
+- [x] Domain choice
+- [x] Final font pairing
+- [x] Final color palette
+- [x] Whether to add CMS in phase 2
+
+Notes:
+
+- Site title set to `Dau Ky Dieu Da Toi` with short label `DKDTV`
+- Initial domain choice is the default GitHub Pages repo URL
+- Font pairing set to `Cormorant Garamond` + `Instrument Sans`
+- Color palette uses warm neutrals, parchment tones, and bronze accents
+- Decap CMS deferred until contributors need a non-Git editing flow
 
 ## Definition of Done
 
@@ -331,3 +339,9 @@ Rules:
 - Add short notes only when a decision changes or scope is clarified
 - Keep the plan concise and execution-oriented
 - Do not replace the architecture unless a strong reason is documented
+
+Implementation notes:
+
+- Astro site scaffolded and validated locally with `npm run build`
+- GitHub Actions Pages workflow added at `.github/workflows/deploy.yml`
+- Contributor docs added under `docs/`

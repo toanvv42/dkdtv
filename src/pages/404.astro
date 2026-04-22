@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../data/site";
+---
+
+<BaseLayout title="Khong Tim Thay Trang">
+  <section class="section shell missing">
+    <span class="eyebrow">404</span>
+    <h1>Trang ban tim khong con o day.</h1>
+    <p>
+      Co the lien ket da thay doi, hoac noi dung chua duoc xuat ban. Ban co the quay lai trang chu
+      de tiep tuc kham pha nhung cau chuyen khac.
+    </p>
+    <a class="button button-primary" href={withBase("/")}>Ve trang chu</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 1rem;
+    place-items: start;
+    min-height: 60vh;
+    align-content: center;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    line-height: 0.94;
+    margin-bottom: 0;
+  }
+
+  p {
+    color: var(--text-soft);
+    max-width: 34rem;
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../data/site";
+---
+
+<BaseLayout title="Gioi Thieu" description="Dinh huong bien tap va van hanh cua trang miracle stories bang tieng Viet.">
+  <section class="section shell about-grid">
+    <div class="section-head">
+      <span class="eyebrow">About the project</span>
+      <h1>Mot trang Viet ngu duoc thiet ke de ke lai nhung cau chuyen co anh sang.</h1>
+      <p>{siteConfig.mission}</p>
+    </div>
+
+    <div class="about-card card">
+      <h2>Dinh huong</h2>
+      <p>
+        Trang duoc xay dung de giu lai nhung loi chung va miracle stories theo mot ngon ngu bien tap
+        trang nha, dep, va de tiep can tren dien thoai hay may tinh.
+      </p>
+      <p>
+        He thong duoc chu y de van hanh free: GitHub Pages cho hosting, GitHub Actions cho build,
+        YouTube cho video, va Markdown cho luu tru noi dung.
+      </p>
+    </div>
+
+    <div class="about-card card">
+      <h2>Cong tac noi dung</h2>
+      <p>
+        Giai doan dau, cong tac vien co the cap nhat noi dung qua GitHub pull request. Neu can giao
+        dien than thien hon, Decap CMS co the duoc them sau ma van khong can database.
+      </p>
+      <p>
+        Quy trinh nay giu duoc lich su thay doi, de review, de backup, va khong phat sinh chi phi
+        van hanh.
+      </p>
+    </div>
+
+    <div class="about-card card">
+      <h2>Nguon tiep nhan cau chuyen</h2>
+      <p>
+        De tranh phai xay backend form, trang se lien ket toi mot cong cu free nhu Tally hoac
+        Google Forms. Sau khi duyet, noi dung se duoc dua vao website.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  h1,
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.96;
+    margin-bottom: 0;
+  }
+
+  .about-card {
+    padding: 1.5rem;
+  }
+
+  .about-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-card p:last-child {
+    margin-bottom: 0;
+  }
+</style>
