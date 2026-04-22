@@ -116,6 +116,15 @@ Centralized config should include:
 - Submit Story or Contact
 - 404 page
 
+Implemented:
+
+- Homepage at `/`
+- Blog listing and detail routes at `/bai-viet`
+- Video listing and detail routes at `/video`
+- About page at `/gioi-thieu`
+- Submit story page at `/gui-cau-chuyen`
+- Custom `404` page
+
 ### Home Page Sections
 
 - Hero section with mission statement
@@ -345,3 +354,4 @@ Implementation notes:
 - Astro site scaffolded and validated locally with `npm run build`
 - GitHub Actions Pages workflow added at `.github/workflows/deploy.yml`
 - Contributor docs added under `docs/`
+- Local submit-story page and `robots.txt` added after initial scaffold

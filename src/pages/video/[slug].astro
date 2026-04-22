@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { video } = Astro.props;
 const { Content } = await render(video);
+const tags = video.data.tags ?? [];
 ---
 
 <BaseLayout title={video.data.title} description={video.data.summary} image={video.data.thumbnail}>
@@ -23,6 +24,13 @@ const { Content } = await render(video);
       <h1>{video.data.title}</h1>
       <p>{video.data.summary}</p>
       <p class="meta">{formatDate(video.data.publishedAt)} • {video.data.author}</p>
+      {tags.length > 0 && (
+        <div class="tag-row">
+          {tags.map((tag: string) => (
+            <span>{tag}</span>
+          ))}
+        </div>
+      )}
     </div>
 
     <div class="video-shell card">
@@ -86,5 +94,19 @@ const { Content } = await render(video);
 
   .notes {
     padding: clamp(1.4rem, 3vw, 2.4rem);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .tag-row span {
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(111, 69, 22, 0.08);
+    color: var(--accent-strong);
+    font-size: 0.88rem;
   }
 </style>

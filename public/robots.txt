@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toanvv42.github.io/dkdtv/sitemap-index.xml

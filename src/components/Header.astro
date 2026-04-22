@@ -1,6 +1,8 @@
 ---
 import { siteConfig } from "../data/site";
 import { withBase } from "../data/site";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <header class="header shell">
@@ -15,7 +17,14 @@ import { withBase } from "../data/site";
   <nav aria-label="Main navigation">
     <ul class="nav-list">
       {siteConfig.navigation.map((item) => (
-        <li><a href={withBase(item.href)}>{item.label}</a></li>
+        <li>
+          <a
+            href={withBase(item.href)}
+            aria-current={currentPath === item.href ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
       ))}
     </ul>
   </nav>
@@ -85,6 +94,7 @@ import { withBase } from "../data/site";
   }
 
   .nav-list a:hover,
+  .nav-list a[aria-current="page"],
   .nav-list a:focus-visible {
     background: rgba(111, 69, 22, 0.08);
     color: var(--text);

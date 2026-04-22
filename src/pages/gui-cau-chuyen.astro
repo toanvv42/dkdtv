@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Gui Cau Chuyen"
+  description="Huong dan gui miracle story de ban bien tap xem xet va dang len website."
+>
+  <section class="section shell submit-grid">
+    <div class="section-head">
+      <span class="eyebrow">Submit a story</span>
+      <h1>Gui loi chung, cau chuyen, hoac video de duoc bien tap va chia se.</h1>
+      <p>
+        De giu he thong mien phi va khong can backend, trang uu tien nhan noi dung qua form ben
+        ngoai va quy trinh bien tap thu cong.
+      </p>
+    </div>
+
+    <div class="card submit-card">
+      <h2>Cach gui noi dung</h2>
+      <ol>
+        <li>Chuan bi mot ban tom tat ngan ve cau chuyen va y nghia cua no.</li>
+        <li>Neu co video, kem link YouTube hoac file thong tin de bien tap vien lien he.</li>
+        <li>Gui qua Tally hoac Google Form trong giai doan van hanh thuc te.</li>
+      </ol>
+      <p class="muted">
+        Hien tai trang dang o giai doan xay dung. Khi san sang van hanh, chi can thay link nut ben
+        duoi bang form chinh thuc.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="https://tally.so/" target="_blank" rel="noreferrer">
+          Mo Tally
+        </a>
+        <a
+          class="button button-secondary"
+          href="https://forms.google.com/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Mo Google Forms
+        </a>
+      </div>
+    </div>
+
+    <div class="card submit-card">
+      <h2>Ban bien tap can gi</h2>
+      <ul>
+        <li>Boi canh ro rang va trung thuc</li>
+        <li>Chi tiet nao co the cong khai, chi tiet nao can an danh</li>
+        <li>Anh bia hoac hinh minh hoa neu co</li>
+        <li>Thong tin lien lac de xac nhan noi dung</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .submit-grid {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  h1,
+  h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.96;
+    margin-bottom: 0;
+  }
+
+  .submit-card {
+    padding: 1.6rem;
+  }
+
+  .submit-card h2 {
+    font-size: 1.85rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .submit-card ol,
+  .submit-card ul {
+    padding-left: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+</style>

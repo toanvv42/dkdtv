@@ -10,9 +10,10 @@ export const siteConfig = {
     { href: "/", label: "Trang chu" },
     { href: "/bai-viet", label: "Bai viet" },
     { href: "/video", label: "Video" },
-    { href: "/gioi-thieu", label: "Gioi thieu" }
+    { href: "/gioi-thieu", label: "Gioi thieu" },
+    { href: "/gui-cau-chuyen", label: "Gui cau chuyen" }
   ],
-  contactFormUrl: "https://tally.so/",
+  contactFormUrl: "/gui-cau-chuyen",
   socialImage: "/social-cover.svg"
 };
 
